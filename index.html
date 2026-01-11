@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interactive medical charges data visualization dashboard with stunning animations and insights">
+    <title>Medical Charges Analytics Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/kpi-cards.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="dashboard-title">Medical Charges Analytics</h1>
+                <p class="dashboard-subtitle">Exploring Healthcare Cost Patterns & Insights</p>
+            </div>
+        </header>
+
+        <!-- KPI Cards Section -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+
+                <!-- Total Records Card -->
+                <div class="kpi-card" data-card="records">
+                    <div class="kpi-card-inner">
+                        <div class="kpi-card-front">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" data-target="1339">0</div>
+                            <div class="kpi-title">Total Records</div>
+                            <div class="kpi-subtitle">Patient Data Points</div>
+                        </div>
+                        <div class="kpi-card-back">
+                            <div class="kpi-detail-title">Dataset Info</div>
+                            <div class="kpi-detail-text">
+                                Complete medical records from 1,339 patients across 4 regions
+                            </div>
+                            <div class="kpi-detail-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Males:</span>
+                                    <span class="stat-value" id="male-count">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Females:</span>
+                                    <span class="stat-value" id="female-count">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Average Charge Card -->
+                <div class="kpi-card" data-card="charges">
+                    <div class="kpi-card-inner">
+                        <div class="kpi-card-front">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" data-target="13270" data-prefix="$">$0</div>
+                            <div class="kpi-title">Average Charge</div>
+                            <div class="kpi-subtitle">Mean Medical Cost</div>
+                        </div>
+                        <div class="kpi-card-back">
+                            <div class="kpi-detail-title">Charge Statistics</div>
+                            <div class="kpi-detail-text">
+                                Distribution of medical charges across all patients
+                            </div>
+                            <div class="kpi-detail-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Min:</span>
+                                    <span class="stat-value" id="min-charge">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Max:</span>
+                                    <span class="stat-value" id="max-charge">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Median:</span>
+                                    <span class="stat-value" id="median-charge">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smoker Percentage Card -->
+                <div class="kpi-card" data-card="smokers">
+                    <div class="kpi-card-inner">
+                        <div class="kpi-card-front">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 8c0-3.3-2.7-6-6-6"></path>
+                                    <path d="M12 2v4"></path>
+                                    <path d="M7.5 8H3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1"></path>
+                                    <rect x="4" y="13" width="16" height="3" rx="1"></rect>
+                                    <path d="M22 8c0-2.2-1.8-4-4-4"></path>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" data-target="20.5" data-suffix="%">0%</div>
+                            <div class="kpi-title">Smoker Rate</div>
+                            <div class="kpi-subtitle">Smoking Population</div>
+                        </div>
+                        <div class="kpi-card-back">
+                            <div class="kpi-detail-title">Smoking Impact</div>
+                            <div class="kpi-detail-text">
+                                Smokers show significantly higher medical charges
+                            </div>
+                            <div class="kpi-detail-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Smokers:</span>
+                                    <span class="stat-value" id="smoker-count">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Non-Smokers:</span>
+                                    <span class="stat-value" id="non-smoker-count">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Avg Charge Diff:</span>
+                                    <span class="stat-value" id="smoker-diff">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Age Range Card -->
+                <div class="kpi-card" data-card="age">
+                    <div class="kpi-card-inner">
+                        <div class="kpi-card-front">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="kpi-value" data-target="18-64">18-64</div>
+                            <div class="kpi-title">Age Range</div>
+                            <div class="kpi-subtitle">Patient Age Span</div>
+                        </div>
+                        <div class="kpi-card-back">
+                            <div class="kpi-detail-title">Age Distribution</div>
+                            <div class="kpi-detail-text">
+                                Patient ages span from young adults to seniors
+                            </div>
+                            <div class="kpi-detail-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Youngest:</span>
+                                    <span class="stat-value" id="min-age">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Oldest:</span>
+                                    <span class="stat-value" id="max-age">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Average:</span>
+                                    <span class="stat-value" id="avg-age">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Charts Section (Coming Soon) -->
+        <section class="charts-section">
+            <div class="section-header">
+                <h2>Data Visualizations</h2>
+                <p>Interactive charts coming soon...</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data-loader.js"></script>
+    <script src="js/kpi-cards.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
